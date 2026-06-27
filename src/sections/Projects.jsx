@@ -1,7 +1,11 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa'
 
+const MOBILE_INITIAL_COUNT = 3
+
 export default function Projects() {
+  const [showAll, setShowAll] = useState(false)
   const projects = [
     {
       title: 'AI Tourist Recommendation System',
@@ -15,7 +19,7 @@ export default function Projects() {
       title: 'Plant Species Classification',
       description: 'Deep learning model to classify plant species using images with ResNet50 architecture.',
       tech: ['Python', 'TensorFlow', 'ResNet50', 'Keras', 'OpenCV'],
-      githubFront: 'https://github.com/MuhammadSiddique6',
+      githubBack: 'https://github.com/MuhammadSiddique6',
       demo: '#',
     },
     {
@@ -90,7 +94,9 @@ export default function Projects() {
                 key={index}
                 variants={itemVariants}
                 whileHover={{ y: -10 }}
-                className="glass-effect rounded-xl overflow-hidden group cursor-pointer transition duration-300 hover:shadow-2xl hover:shadow-red-accent/30"
+                className={`glass-effect rounded-xl overflow-hidden group cursor-pointer transition duration-300 hover:shadow-2xl hover:shadow-red-accent/30 ${
+                  !showAll && index >= MOBILE_INITIAL_COUNT ? 'hidden md:block' : ''
+                }`}
               >
                 {/* Placeholder Image */}
                 <div className="h-48 bg-gradient-to-br from-red-accent/20 to-red-accent/5 flex items-center justify-center overflow-hidden relative">
@@ -158,6 +164,32 @@ export default function Projects() {
               </motion.div>
             ))}
           </div>
+
+          {projects.length > MOBILE_INITIAL_COUNT && (
+            <motion.div variants={itemVariants} className="mt-8 text-center md:hidden">
+              {!showAll ? (
+                <motion.button
+                  type="button"
+                  onClick={() => setShowAll(true)}
+                  whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(255, 59, 59, 0.6)' }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-8 py-3 bg-red-accent text-white font-semibold rounded-lg hover:bg-red-accent/80 transition duration-300 red-glow"
+                >
+                  Show More
+                </motion.button>
+              ) : (
+                <motion.button
+                  type="button"
+                  onClick={() => setShowAll(false)}
+                  whileHover={{ scale: 1.05, borderColor: '#FF3B3B' }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-8 py-3 border-2 border-gray-500 text-white font-semibold rounded-lg hover:border-red-accent transition duration-300 glass-effect"
+                >
+                  Show Less
+                </motion.button>
+              )}
+            </motion.div>
+          )}
         </motion.div>
       </div>
     </section>

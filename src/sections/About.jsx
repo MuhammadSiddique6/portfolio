@@ -42,14 +42,16 @@ export default function About() {
               <div className="h-1 w-20 bg-red-accent"></div>
             </div>
 
-            <motion.p variants={itemVariants} className="text-gray-300 text-lg leading-relaxed">
-              Hi! I'm Muhammad Siddique, a passionate AI Engineer and Data Scientist with a strong foundation in 
-              Full Stack Development. I specialize in building intelligent applications that leverage AI and machine learning.
-            </motion.p>
+            <motion.p 
+  variants={itemVariants} 
+  className="text-gray-300 text-lg leading-relaxed"
+>
+  Hi! I'm Muhammad Siddique, a passionate AI Engineer and Data Scientist with a strong foundation in Full Stack Development. I graduated with a Bachelor of Computer Science from the University of Central Punjab (UCP) in 2024 with a CGPA of 3.26 and specialize in building intelligent applications that leverage AI and machine learning.
+</motion.p>
 
             <motion.div variants={itemVariants} className="glass-effect p-6 rounded-lg">
               <h3 className="text-xl font-semibold mb-3 text-red-accent">Bachelor of Computer Science</h3>
-              <p className="text-gray-400">Data Science Major | Web Development Minor</p>
+              <p className="text-gray-400">Focused on AI/ML, Data Science and Web Development</p>
             </motion.div>
 
             <motion.div variants={itemVariants} className="space-y-3">
@@ -69,7 +71,7 @@ export default function About() {
           <motion.div variants={containerVariants} className="space-y-4">
             {[
               { number: '10+', label: 'Projects Completed' },
-              { number: '4', label: 'Years Experience' },
+              { number: '1.5+', label: 'Years Experience' },
               { number: '5+', label: 'Technologies Mastered' },
               { number: '100%', label: 'Dedication' }
             ].map((stat, index) => (

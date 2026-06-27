@@ -27,7 +27,7 @@ export default function Footer() {
             className="text-center md:text-left"
           >
             <h3 className="text-2xl font-bold gradient-text mb-2">Muhammad Siddique</h3>
-            <p className="text-gray-400">AI Engineer | Data Scientist | MERN Developer</p>
+            <p className="text-gray-400">AI Engineer | Data Scientist | MERN Stack Developer</p>
           </motion.div>
 
           {/* Quick Links */}
@@ -65,7 +65,6 @@ export default function Footer() {
         <div className="border-t border-gray-600/30 py-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-gray-400 text-sm">
             <p>© 2026 Muhammad Siddique. All rights reserved.</p>
-            <p>Designed and Developed with <span className="text-red-accent">❤</span> using React & Three.js</p>
           </div>
         </div>
 

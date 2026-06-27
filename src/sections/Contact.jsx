@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import emailjs from 'emailjs-com'
+
+const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || 'muhammadsiddiquekhan5@gmail.com'
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -23,31 +24,36 @@ export default function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
+    setStatus(null)
 
     try {
-      // Initialize EmailJS with your public key
-      emailjs.init('YOUR_PUBLIC_KEY')
+      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          _subject: `Portfolio Contact: ${formData.subject}`,
+          _captcha: false,
+          _template: 'table',
+        }),
+      })
 
-      const templateParams = {
-        to_email: 'muhammadsiddiquekhan5@gmail.com',
-        from_name: formData.name,
-        from_email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-      }
+      const data = await response.json()
 
-      const result = await emailjs.send(
-        'YOUR_SERVICE_ID',
-        'YOUR_TEMPLATE_ID',
-        templateParams
-      )
-
-      if (result.status === 200) {
+      if (response.ok && data.success === 'true') {
         setStatus('success')
         setFormData({ name: '', email: '', subject: '', message: '' })
         setTimeout(() => setStatus(null), 5000)
+      } else {
+        throw new Error(data.message || 'Failed to send message')
       }
-    } catch (error) {
+    } catch {
       setStatus('error')
       setTimeout(() => setStatus(null), 5000)
     } finally {
@@ -98,7 +104,6 @@ export default function Contact() {
             onSubmit={handleSubmit}
             className="glass-effect p-8 rounded-xl space-y-6"
           >
-            {/* Status Messages */}
             {status === 'success' && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
@@ -114,11 +119,10 @@ export default function Contact() {
                 animate={{ opacity: 1, y: 0 }}
                 className="p-4 bg-red-500/20 border border-red-500 rounded-lg text-red-300 text-center font-semibold"
               >
-                ✗ Error sending message. Please try again.
+                ✗ Error sending message. Please try again or email me directly.
               </motion.div>
             )}
 
-            {/* Form Fields */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <motion.div variants={itemVariants}>
                 <label className="block text-gray-300 font-semibold mb-2">Name</label>
@@ -186,8 +190,8 @@ export default function Contact() {
 
             <p className="text-center text-gray-500 text-sm">
               Or email me directly at{' '}
-              <a href="mailto:muhammadsiddiquekhan5@gmail.com" className="text-red-accent hover:underline">
-                muhammadsiddiquekhan5@gmail.com
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-red-accent hover:underline">
+                {CONTACT_EMAIL}
               </a>
             </p>
           </motion.form>

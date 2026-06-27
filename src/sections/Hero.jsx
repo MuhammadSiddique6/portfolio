@@ -91,8 +91,8 @@ export default function Hero() {
             </motion.a>
 
             <motion.a
-              href={`${import.meta.env.BASE_URL}resume.pdf`}
-              download="Muhammad_Siddique_Resume.pdf"
+              href={`${import.meta.env.BASE_URL}Muhammad Siddique Khan.pdf`}
+              download="Muhammad_Siddique_Khan.pdf"
               whileHover={{ scale: 1.05, borderColor: '#FF3B3B' }}
               whileTap={{ scale: 0.95 }}
               className="px-8 py-3 border-2 border-gray-500 text-white font-semibold rounded-lg hover:border-red-accent transition duration-300 text-center glass-effect"

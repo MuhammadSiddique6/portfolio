@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import CompanyLogo from '../components/CompanyLogo'
 
 export default function Experience() {
   const experiences = [
@@ -7,28 +8,39 @@ export default function Experience() {
       company: 'Motive',
       period: 'Nov 2025 – Present',
       description: 'Working on data annotation and quality assurance for AI models.',
-      skills: ['Data Annotation', 'QA', 'Machine Learning'],
+      skills: ['Data Annotation', 'QA', 'Machine Learning', 'Python', 'Data Labeling', 'Data Preprocessing', ],
+      logo: '/logos/motive.jpg',
+      initials: 'M',
+      website: 'https://gomotive.com',
     },
     {
       title: 'Node.js Trainee Developer',
       company: 'TEKHQS',
       period: 'April 2025 – June 2025',
       description: 'Developed backend services using Node.js and Express.js.',
-      skills: ['Node.js', 'Express.js', 'REST APIs'],
+      skills: ['Node.js', 'Express.js', 'REST APIs', 'MongoDB', 'JavaScript', 'WebSockets', 'Blockchain',, 'Postman', 'Multer', 'Cloudinary', 'Socket.io', 'WebSockets','Redis'],
+      logo: '/logos/tekhqs.jpg',
+      initials: 'TQ',
+      website: 'https://tekhqs.com/',
     },
     {
       title: 'MERN Stack Intern',
       company: 'Al Burraq Technology LLC',
       period: 'Jan 2025 – April 2025',
       description: 'Developed full-stack web applications using React and Node.js.',
-      skills: ['React', 'Node.js', 'MongoDB', 'Express.js'],
+      skills: ['React', 'Node.js', 'MongoDB', 'Express.js', 'Swagger', 'REST APIs', 'JWT Authentication', 'Postman', 'Multer', 'Cloudinary', 'Socket.io', 'WebSockets'],
+      logo: '/logos/al-burraq.jpg',
+      initials: 'AB',
+      website: 'https://www.al-burraq.com',
     },
     {
-      title: 'Data Analyst Intern',
+      title: 'Data Analyst',
       company: 'Artificial Intelligence Community of Pakistan',
       period: 'Jan 2024 – Feb 2024',
       description: 'Analyzed datasets and created insights using Python and data science tools.',
-      skills: ['Python', 'Data Analysis', 'Pandas', 'Visualization'],
+      skills: ['Python', 'Data Analysis', 'Pandas', 'Visualization', 'Matplotlib', 'Seaborn', 'Data Cleaning'],
+      logo: '/logos/aicp.jpg',
+      initials: 'AI',
     },
   ]
 
@@ -67,28 +79,32 @@ export default function Experience() {
             <div className="h-1 w-20 bg-red-accent mx-auto"></div>
           </motion.div>
 
-          {/* Timeline */}
           <div className="space-y-8">
             {experiences.map((exp, index) => (
               <motion.div
                 key={index}
                 variants={itemVariants}
-                className="relative pl-8 border-l-2 border-red-accent/30 hover:border-red-accent transition duration-300"
+                className="relative pl-14 border-l-2 border-red-accent/30 hover:border-red-accent transition duration-300"
               >
-                <div className="absolute -left-4 w-8 h-8 bg-red-accent rounded-full flex items-center justify-center">
-                  <div className="w-3 h-3 bg-dark-blue rounded-full"></div>
+                <div className="absolute -left-6 top-6">
+                  <CompanyLogo
+                    logo={exp.logo}
+                    company={exp.company}
+                    initials={exp.initials}
+                    website={exp.website}
+                  />
                 </div>
 
                 <motion.div
                   whileHover={{ x: 10 }}
-                  className="glass-effect p-6 rounded-lg cursor-pointer transition duration-300"
+                  className="glass-effect p-6 rounded-lg transition duration-300"
                 >
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-3">
-                    <div>
+                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-3">
+                    <div className="min-w-0">
                       <h3 className="text-2xl font-bold text-red-accent">{exp.title}</h3>
                       <p className="text-gray-400">{exp.company}</p>
                     </div>
-                    <span className="text-sm text-gray-500 mt-2 md:mt-0">{exp.period}</span>
+                    <span className="text-sm text-gray-500 shrink-0 md:text-right">{exp.period}</span>
                   </div>
 
                   <p className="text-gray-300 mb-4">{exp.description}</p>

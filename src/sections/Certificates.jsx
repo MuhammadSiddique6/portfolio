@@ -1,8 +1,30 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { FaAward } from 'react-icons/fa'
 
+const MOBILE_INITIAL_COUNT = 3
+
 export default function Certificates() {
+  const [showAll, setShowAll] = useState(false)
   const certificates = [
+   {
+  title: 'Data Science & Analytics',
+  issuer: 'HP Life',
+  date: '2025',
+  description: 'Comprehensive course covering data analysis, data visualization, statistical concepts, and data-driven decision-making techniques.',
+},
+    {
+      title: 'Top 25% Global Talent',
+      issuer: 'The Talent Games',
+      date: '2024',
+      description: 'Awarded for ranking among the top 25% of participants globally in the C-Factor Gamified Assessment, recognizing exceptional performance, problem-solving abilities, and overall achievement on an international scale.',
+    },
+    {
+      title: 'Rookie Game Jam Participating',
+      issuer: 'Mindstorm Studios',
+      date: '2023 & 2024',
+      description: 'Participated in the Rookie Game Jam, showcasing creativity and game development skills in a collaborative environment.',
+    },
     {
       title: 'AI Course',
       issuer: 'Corvit Systems',
@@ -21,6 +43,7 @@ export default function Certificates() {
       date: '2023',
       description: 'Professional certification validating Python programming skills and best practices.',
     },
+
   ]
 
   const containerVariants = {
@@ -64,7 +87,9 @@ export default function Certificates() {
                 key={index}
                 variants={itemVariants}
                 whileHover={{ y: -10, boxShadow: '0 20px 40px rgba(255, 59, 59, 0.2)' }}
-                className="glass-effect p-8 rounded-xl text-center cursor-pointer transition duration-300 group"
+                className={`glass-effect p-8 rounded-xl text-center cursor-pointer transition duration-300 group ${
+                  !showAll && index >= MOBILE_INITIAL_COUNT ? 'hidden md:block' : ''
+                }`}
               >
                 <FaAward className="text-5xl text-red-accent mx-auto mb-4 group-hover:scale-110 transition duration-300" />
 
@@ -78,6 +103,32 @@ export default function Certificates() {
               </motion.div>
             ))}
           </div>
+
+          {certificates.length > MOBILE_INITIAL_COUNT && (
+            <motion.div variants={itemVariants} className="mt-8 text-center md:hidden">
+              {!showAll ? (
+                <motion.button
+                  type="button"
+                  onClick={() => setShowAll(true)}
+                  whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(255, 59, 59, 0.6)' }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-8 py-3 bg-red-accent text-white font-semibold rounded-lg hover:bg-red-accent/80 transition duration-300 red-glow"
+                >
+                  Show More
+                </motion.button>
+              ) : (
+                <motion.button
+                  type="button"
+                  onClick={() => setShowAll(false)}
+                  whileHover={{ scale: 1.05, borderColor: '#FF3B3B' }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-8 py-3 border-2 border-gray-500 text-white font-semibold rounded-lg hover:border-red-accent transition duration-300 glass-effect"
+                >
+                  Show Less
+                </motion.button>
+              )}
+            </motion.div>
+          )}
         </motion.div>
       </div>
     </section>
